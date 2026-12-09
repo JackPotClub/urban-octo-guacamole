@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>999D - 3D Official Channels</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:#05140b;color:#f8fafc;display:flex;justify-content:center}
+.wrap{width:100%;max-width:430px;background:radial-gradient(circle at 50% 0%,#1d5b36 0%,#0c2817 55%,#05140b 100%);min-height:100vh;padding:10px 10px 26px;perspective:900px}
+
+@keyframes pop3dEnter{
+  0%{opacity:0;transform:translate3d(0,14px,-24px) rotateX(10deg) scale(0.95)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotateX(0deg) scale(1)}
+}
+
+@keyframes tapPop{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(0,2px,0) scale(0.97)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+
+/* Deep 3D Poster Frame */
+.poster-3d{position:relative;border-radius:17px;padding:3px;background:linear-gradient(145deg,#f8fc72 0%,#266b41 42%,#071b0f 100%);box-shadow:0 14px 26px rgba(0,0,0,0.65),0 5px 0 #041008,0 1px 0 rgba(255,255,255,0.35) inset;margin-bottom:10px;transition:transform 0.2s ease,box-shadow 0.2s ease;animation:pop3dEnter 0.34s cubic-bezier(0.2,0.8,0.2,1) both}
+.poster-3d:hover{transform:translate3d(0,-2px,0) rotateX(1.5deg)}
+.poster-inner{border-radius:14px;overflow:hidden;background:#071a0e;border:1px solid rgba(255,255,255,0.1)}
+.poster-inner img{width:100%;max-height:158px;object-fit:cover;display:block}
+
+/* Deep 3D Hero Panel */
+.hero-3d{position:relative;border-radius:17px;padding:10px 12px 11px;background:linear-gradient(180deg,#22633b 0%,#123b23 62%,#0b2516 100%);border:1px solid rgba(244,248,81,0.42);box-shadow:0 12px 22px rgba(0,0,0,0.55),0 5px 0 #041109,0 1px 0 rgba(255,255,255,0.28) inset;margin-bottom:10px;transition:transform 0.18s ease;animation:pop3dEnter 0.38s cubic-bezier(0.2,0.8,0.2,1) 0.05s both}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.vip-3d{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#2a5c3c,#112e1c);border:1px solid rgba(244,248,81,0.5);box-shadow:0 3px 0 #06150c,0 1px 0 rgba(255,255,255,0.2) inset;color:#f4f851;font-size:9px;font-weight:900;letter-spacing:0.6px;text-transform:uppercase}
+.prog-3d{padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#fcff82 0%,#e0be0e 100%);border:1px solid rgba(255,255,255,0.6);box-shadow:0 3px 0 #7f6402,0 5px 10px rgba(0,0,0,0.4);color:#152203;font-size:10px;font-weight:900;white-space:nowrap;transition:transform 0.16s ease}
+.prog-3d.bump{animation:tapPop 0.24s ease}
+.hero-title{font-size:15px;font-weight:900;color:#ffffff;letter-spacing:0.2px;line-height:1.25;text-shadow:0 2px 4px rgba(0,0,0,0.65);margin-bottom:2px}
+.hero-sub{font-size:10.5px;color:#bde0cb;line-height:1.3}
+
+#statusBar{margin-bottom:10px;padding:7px 10px;border-radius:11px;background:linear-gradient(180deg,#2b4e19,#152a0b);border:1px solid rgba(244,248,81,0.55);box-shadow:0 4px 0 #081204,0 8px 14px rgba(0,0,0,0.4);color:#f9fd76;font-size:11px;font-weight:700;display:none}
+
+/* Compact 2-Column 3D Channel Grid */
+.task-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px;width:100%}
+.t-card{position:relative;width:100%;min-width:0;border-radius:15px;padding:8px;background:linear-gradient(180deg,#215d39 0%,#123a22 65%,#0b2416 100%);border:1px solid rgba(255,255,255,0.18);box-shadow:0 10px 16px rgba(0,0,0,0.5),0 5px 0 #041109,0 1px 0 rgba(255,255,255,0.26) inset;display:flex;flex-direction:column;justify-content:space-between;transition:transform 0.16s cubic-bezier(0.2,0.8,0.2,1),box-shadow 0.16s ease,border-color 0.18s ease;animation:pop3dEnter 0.34s cubic-bezier(0.2,0.8,0.2,1) both}
+.t-card:nth-child(1){animation-delay:0.06s}
+.t-card:nth-child(2){animation-delay:0.09s}
+.t-card:nth-child(3){animation-delay:0.12s}
+.t-card:nth-child(4){animation-delay:0.15s}
+.t-card:nth-child(5){animation-delay:0.18s}
+.t-card:nth-child(6){animation-delay:0.21s}
+.t-card:nth-child(7){animation-delay:0.24s}
+.t-card:nth-child(8){animation-delay:0.27s}
+
+.t-card:hover{transform:translate3d(0,-3px,6px) rotateX(2deg);border-color:rgba(244,248,81,0.55);box-shadow:0 14px 22px rgba(0,0,0,0.58),0 7px 0 #041109,0 1px 0 rgba(255,255,255,0.32) inset}
+.t-card:active{transform:translate3d(0,3px,0);box-shadow:0 3px 7px rgba(0,0,0,0.45),0 2px 0 #041109}
+.t-card.done-card{border-color:rgba(52,211,153,0.75);background:linear-gradient(180deg,#1b6945 0%,#0f422b 68%,#09291b 100%);box-shadow:0 10px 16px rgba(0,0,0,0.5),0 5px 0 #04170e,0 1px 0 rgba(167,243,208,0.35) inset}
+
+.t-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px;min-width:0}
+.tg-3d{width:27px;height:27px;border-radius:9px;background:linear-gradient(180deg,#48c5fa 0%,#0284c7 100%);border:1px solid rgba(255,255,255,0.45);box-shadow:0 3px 0 #06527a,0 5px 8px rgba(0,0,0,0.35),0 1px 0 rgba(255,255,255,0.55) inset;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.16s ease}
+.t-card:hover .tg-3d{transform:translate3d(0,-1px,0) scale(1.06)}
+.tg-3d.done-ico{background:linear-gradient(180deg,#3be0a3 0%,#059669 100%);box-shadow:0 3px 0 #055840,0 5px 8px rgba(0,0,0,0.35),0 1px 0 rgba(255,255,255,0.55) inset}
+.tg-3d svg{width:13px;height:13px;fill:currentColor;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.35))}
+
+.tag-3d{font-size:7.5px;font-weight:900;letter-spacing:0.35px;padding:2px 5px;border-radius:5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:74px;box-shadow:0 2px 0 rgba(0,0,0,0.4)}
+.tag-joined{background:rgba(16,185,129,0.28);color:#6ee7b7;border:1px solid rgba(110,231,183,0.5)}
+.tag-hot{background:rgba(251,146,60,0.25);color:#fdba74;border:1px solid rgba(253,186,116,0.45)}
+.tag-verified{background:rgba(250,204,21,0.25);color:#fde047;border:1px solid rgba(253,224,71,0.45)}
+.tag-bonus{background:rgba(244,114,182,0.25);color:#f9a8d4;border:1px solid rgba(249,168,212,0.45)}
+.tag-fast{background:rgba(56,189,248,0.25);color:#7dd3fc;border:1px solid rgba(125,211,252,0.45)}
+.tag-featured{background:rgba(52,211,153,0.25);color:#6ee7b7;border:1px solid rgba(110,231,183,0.45)}
+.tag-live{background:rgba(248,113,113,0.25);color:#fca5a5;border:1px solid rgba(252,165,165,0.45)}
+.tag-active{background:rgba(167,139,250,0.25);color:#c4b5fd;border:1px solid rgba(196,181,253,0.45)}
+
+.t-title{font-size:11.5px;font-weight:800;color:#ffffff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,0.55)}
+.t-sub{font-size:9.5px;color:#a5cbb5;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.btn-3d{width:100%;height:29px;border:none;border-radius:9px;background:linear-gradient(180deg,#fcff82 0%,#eab308 100%);border-top:1px solid rgba(255,255,255,0.65);box-shadow:0 4px 0 #876202,0 6px 12px rgba(0,0,0,0.42);color:#172504;font-size:11px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform 0.1s ease,box-shadow 0.1s ease}
+.btn-3d:active{transform:translate3d(0,3px,0);box-shadow:0 1px 0 #876202,0 2px 4px rgba(0,0,0,0.35)}
+.btn-3d.is-done{background:linear-gradient(180deg,#3be0a3 0%,#059669 100%);border-top:1px solid rgba(255,255,255,0.5);box-shadow:0 4px 0 #055840,0 6px 12px rgba(0,0,0,0.42);color:#ffffff}
+.btn-3d.is-done:active{transform:translate3d(0,3px,0);box-shadow:0 1px 0 #055840}
+
+/* Deep 3D Done Button */
+.done-next-btn{width:100%;height:42px;border:none;border-radius:13px;background:linear-gradient(180deg,#254c34 0%,#102518 100%);border:1px solid rgba(255,255,255,0.16);box-shadow:0 5px 0 #051109;color:#8cb39c;font-size:13px;font-weight:900;letter-spacing:0.35px;cursor:not-allowed;transition:transform 0.12s ease,box-shadow 0.12s ease;animation:pop3dEnter 0.4s cubic-bezier(0.2,0.8,0.2,1) 0.28s both}
+.done-next-btn.ready{background:linear-gradient(180deg,#3be0a3 0%,#059669 100%);border-top:1px solid rgba(255,255,255,0.65);box-shadow:0 5px 0 #055840,0 10px 18px rgba(0,0,0,0.5);color:#ffffff;cursor:pointer}
+.done-next-btn.ready:hover{transform:translate3d(0,-2px,0);box-shadow:0 7px 0 #055840,0 12px 22px rgba(0,0,0,0.55)}
+.done-next-btn.ready:active{transform:translate3d(0,3px,0);box-shadow:0 2px 0 #055840}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="poster-3d">
+    <div class="poster-inner">
+      <img src="https://github.com/JackPotClub/vigilant-octo-guacamole/blob/4cdf2b79ebf47e68f8763a72c6d46da9c867cfee/file_000000008028820b80f88258d23288d0.png?raw=true" alt="Task Poster" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="hero-3d">
+    <div class="hero-top">
+      <span class="vip-3d">&#9733; Official Pass</span>
+      <span class="prog-3d" id="progBadge">Locked</span>
+    </div>
+    <div class="hero-title">First Join Our All Official Channels</div>
+    <div class="hero-sub">Join all official channels below and tap Done to continue.</div>
+  </div>
+
+  <div id="statusBar"></div>
+
+  <div class="task-grid">
+    <div class="t-card" id="card0">
+      <div>
+        <div class="t-top">
+          <span class="tg-3d" id="ico0"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.6-1.4z"/></svg></span>
+          <span class="tag-3d tag-hot" id="tag0">HOT</span>
+        </div>
+        <div class="t-title">Official Channel 1</div>
+        <div class="t-sub" id="sub0">Join to unlock</div>
+      </div>
+      <a href="https://t.me/+-Ng53nN7Fj45Zjg9" target="_blank" rel="noopener noreferrer" class="btn-3d" data-idx="0" data-name="Official Channel 1">Join</a>
+    </div>
+
+    <div class="t-card" id="card1">
+      <div>
+        <div class="t-top">
+          <span class="tg-3d" id="ico1"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.6-1.4z"/></svg></span>
+          <span class="tag-3d tag-verified" id="tag1">VERIFIED</span>
+        </div>
+        <div class="t-title">Official Channel 2</div>
+        <div class="t-sub" id="sub1">Join to unlock</div>
+      </div>
+      <a href="https://t.me/+q2wrCFuSGEpiYjY1" target="_blank" rel="noopener noreferrer" class="btn-3d" data-idx="1" data-name="Official Channel 2">Join</a>
+    </div>
+
+    <div class="t-card" id="card2">
+      <div>
+        <div class="t-top">
+          <span class="tg-3d" id="ico2"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.6-1.4z"/></svg></span>
+          <span class="tag-3d tag-bonus" id="tag2">BONUS</span>
+        </div>
+        <div class="t-title">Official Channel 3</div>
+        <div class="t-sub" id="sub2">Join to unlock</div>
+      </div>
+      <a href="https://t.me/+4FtC7ZIF4okyYjI1" target="_blank" rel="noopener noreferrer" class="btn-3d" data-idx="2" data-name="Official Channel 3">Join</a>
+    </div>
+
+    <div class="t-card" id="card3">
+      <div>
+        <div class="t-top">
+          <span class="tg-3d" id="ico3"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.6-1.4z"/></svg></span>
+          <span class="tag-3d tag-fast" id="tag3">FAST</span>
+        </div>
+        <div class="t-title">Official Channel 4</div>
+        <div class="t-sub" id="sub3">Join to unlock</div>
+      </div>
+      <a href="https://t.me/+drM0h7PfSlwzZTRl" target="_blank" rel="noopener noreferrer" class="btn-3d" data-idx="3" data-name="Official Channel 4">Join</a>
+    </div>
+
+    <div class="t-card" id="card4">
+      <div>
+        <div class="t-top">
+          <span class="tg-3d" id="ico4"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.6-1.4z"/></svg></span>
+          <span class="tag-3d tag-featured" id="tag4">FEATURED</span>
+        </div>
+        <div class="t-title">Official Channel 5</div>
+        <div class="t-sub" id="sub4">Join to unlock</div>
+      </div>
+      <a href="https://t.me/+rK5PWdVkkPU0MTk1" target="_blank" rel="noopener noreferrer" class="btn-3d" data-idx="4" data-name="Official Channel 5">Join</a>
+    </div>
+
+    <div class="t-card" id="card5">
+      <div>
+        <div class="t-top">
+          <span class="tg-3d" id="ico5"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.6-1.4z"/></svg></span>
+          <span class="tag-3d tag-live" id="tag5">LIVE</span>
+        </div>
+        <div class="t-title">Official Channel 6</div>
+        <div class="t-sub" id="sub5">Join to unlock</div>
+      </div>
+      <a href="https://t.me/+SdO7zcvKnbY0OTk1" target="_blank" rel="noopener noreferrer" class="btn-3d" data-idx="5" data-name="Official Channel 6">Join</a>
+    </div>
+
+    <div class="t-card" id="card6">
+      <div>
+        <div class="t-top">
+          <span class="tg-3d" id="ico6"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.6-1.4z"/></svg></span>
+          <span class="tag-3d tag-active" id="tag6">ACTIVE</span>
+        </div>
+        <div class="t-title">Official Channel 7</div>
+        <div class="t-sub" id="sub6">Join to unlock</div>
+      </div>
+      <a href="https://t.me/+ciKmad095DsyNDA1" target="_blank" rel="noopener noreferrer" class="btn-3d" data-idx="6" data-name="Official Channel 7">Join</a>
+    </div>
+
+    <div class="t-card" id="card7">
+      <div>
+        <div class="t-top">
+          <span class="tg-3d" id="ico7"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.6-1.4z"/></svg></span>
+          <span class="tag-3d tag-hot" id="tag7">HOT</span>
+        </div>
+        <div class="t-title">Official Channel 8</div>
+        <div class="t-sub" id="sub7">Join to unlock</div>
+      </div>
+      <a href="https://t.me/+lVf9UyDZuT9jN2Rl" target="_blank" rel="noopener noreferrer" class="btn-3d" data-idx="7" data-name="Official Channel 8">Join</a>
+    </div>
+  </div>
+
+  <button type="button" class="done-next-btn" id="doneBtn" disabled>Done</button>
+</div>
+
+<script>
+(function(){
+  var doneMap = {};
+  var joinBtns = document.querySelectorAll(".btn-3d");
+  var totalCount = joinBtns.length;
+
+  function showStatus(msg) {
+    var el = document.getElementById("statusBar");
+    if (el) {
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+  }
+
+  function bumpBadge(el) {
+    if (!el) return;
+    el.classList.remove("bump");
+    void el.offsetWidth;
+    el.classList.add("bump");
+  }
+
+  function syncUI() {
+    var c = 0;
+    for (var k in doneMap) {
+      if (doneMap[k]) c++;
+    }
+    var allDone = c >= totalCount;
+
+    var b = document.getElementById("progBadge");
+    if (b) {
+      b.textContent = allDone ? "Unlocked \u2713" : "Locked";
+      bumpBadge(b);
+    }
+
+    var btn = document.getElementById("doneBtn");
+    if (!btn) return allDone;
+    if (allDone) {
+      btn.disabled = false;
+      btn.className = "done-next-btn ready";
+      btn.textContent = "Done \u2713";
+    } else {
+      btn.disabled = true;
+      btn.className = "done-next-btn";
+      btn.textContent = "Done";
+    }
+    return allDone;
+  }
+
+  function handleJoin(idx, name) {
+    if (!doneMap[idx]) {
+      doneMap[idx] = true;
+      var card = document.getElementById("card" + idx);
+      var ico = document.getElementById("ico" + idx);
+      var tag = document.getElementById("tag" + idx);
+      var sub = document.getElementById("sub" + idx);
+      var btn = document.querySelector('.btn-3d[data-idx="' + idx + '"]');
+
+      if (card) card.className = "t-card done-card";
+      if (ico) ico.className = "tg-3d done-ico";
+      if (tag) {
+        tag.className = "tag-3d tag-joined";
+        tag.textContent = "JOINED \u2713";
+      }
+      if (sub) sub.textContent = "Joined";
+      if (btn) {
+        btn.className = "btn-3d is-done";
+        btn.textContent = "Joined \u2713";
+      }
+    }
+    var allDone = syncUI();
+    if (allDone) {
+      showStatus("All official steps completed! Tap Done to redirect.");
+    } else {
+      showStatus("Opening Telegram: " + name + " — please join to continue.");
+    }
+  }
+
+  for (var i = 0; i < joinBtns.length; i++) {
+    joinBtns[i].addEventListener("click", function() {
+      handleJoin(this.getAttribute("data-idx"), this.getAttribute("data-name"));
+    });
+  }
+
+  var doneBtn = document.getElementById("doneBtn");
+  if (doneBtn) {
+    doneBtn.addEventListener("click", function() {
+      if (!syncUI()) {
+        showStatus("Pehle sabhi official channels join karein.");
+        return;
+      }
+      try {
+        localStorage.setItem("all_channels_done", "1");
+      } catch (e) {}
+      window.location.href = "reffer.html";
+    });
+  }
+})();
+</script>
+</body>
+</html>
