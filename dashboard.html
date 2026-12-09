@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>999D - Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:#123820;color:#fff;display:flex;justify-content:center}
+.wrap{width:100%;max-width:430px;background:#194e2e;min-height:100vh;padding-bottom:80px;position:relative}
+
+/* Screenshot-Style Open Welcome Gift Overlay (No Heavy Loop Animations) */
+#bonusModal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(7,24,14,0.86);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999}
+.bonus-box{width:100%;max-width:300px;text-align:center;position:relative}
+.bonus-x{position:fixed;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);color:#e5f3ea;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bonus-gift{width:128px;height:128px;object-fit:contain;display:block;margin:0 auto 14px}
+.bonus-badge{display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(20,56,34,0.9);border:1px solid rgba(154,218,140,0.45);color:#b7ef9b;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px}
+.bonus-heading{font-size:24px;font-weight:800;color:#f6fa5b;margin-bottom:20px;letter-spacing:0.2px}
+.bonus-btn{width:210px;height:44px;background:#f4f851;color:#1b2907;border:none;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(244,248,81,0.28)}
+.bonus-btn:active{transform:scale(0.96)}
+
+/* Header */
+.header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#133b23}
+.h-left{display:flex;align-items:center;gap:8px}
+.menu-btn{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;position:relative;padding:2px 5px}
+.menu-badge{position:absolute;top:-2px;right:-2px;background:#ff4757;color:#fff;font-size:9px;padding:1px 4px;border-radius:8px}
+.brand-logo{height:34px;max-width:110px;object-fit:contain}
+.h-right{display:flex;align-items:center;gap:6px}
+.bal-pill{display:flex;align-items:center;gap:5px;background:#0e2c1a;border:1px solid #3f6d52;border-radius:16px;padding:4px 8px;font-size:12.5px;font-weight:700;color:#f4f851}
+.coin-ico{width:15px;height:15px;border-radius:50%;background:#ffd700;color:#2b1900;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.ref-btn{background:none;border:none;color:#9fd4b5;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform 0.3s ease}
+.ref-btn.rot{transform:rotate(180deg)}
+.wd-btn{background:#f4f851;color:#1b2907;border:none;border-radius:7px;padding:6px 9px;font-size:11.5px;font-weight:700;text-decoration:none;display:inline-block}
+
+/* Banner & Notice */
+.banner{margin:8px 12px;border-radius:10px;overflow:hidden;background:#0f2e1b}
+.banner img{width:100%;max-height:140px;object-fit:cover;display:block}
+.notice{margin:0 12px 10px;background:#113620;border-radius:16px;padding:6px 10px;font-size:11.5px;color:#f7d774;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mail-dot{background:#ff4757;color:#fff;font-size:9px;padding:1px 5px;border-radius:8px;font-weight:700}
+
+/* Category Row */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 12px 10px}
+.cat-item{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#e2f0e8;font-size:10.5px;padding:6px 2px;border-radius:8px;background:rgba(255,255,255,0.04)}
+.cat-item.active{color:#f4f851;font-weight:700;background:rgba(244,248,81,0.1)}
+.cat-item img{width:28px;height:28px;object-fit:contain}
+
+/* Section & Games Grid */
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:4px 12px 8px}
+.sec-title{font-size:15px;font-weight:700}
+.all-btn{background:rgba(255,255,255,0.1);color:#e2f0e8;text-decoration:none;font-size:11.5px;padding:3px 10px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px 14px}
+.g-card{background:#143c24;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;display:block;transition:transform 0.14s ease}
+.g-card:active{transform:scale(0.96)}
+.g-thumb{width:100%;aspect-ratio:1/1;background:#0e2c1a;position:relative;overflow:hidden}
+.g-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.hot-tag{position:absolute;top:5px;left:5px;background:#ff4757;color:#fff;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:4px}
+.g-name{padding:6px 4px;text-align:center;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#10321d}
+
+/* Grand Prize */
+.prize-box{margin:0 12px 14px;padding:10px 6px;background:rgba(14,41,24,0.65);border-radius:12px}
+.prize-title{text-align:center;font-size:13px;font-weight:700;margin-bottom:8px;color:#d6eadf}
+.prize-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.p-item{text-align:center;text-decoration:none;color:#fff;display:block}
+.p-item img{width:100%;aspect-ratio:1/1;border-radius:8px;object-fit:cover;display:block;margin-bottom:3px}
+.p-user{font-size:9.5px;color:#b8d4c4}
+.p-mult{font-size:10.5px;font-weight:700;color:#f4f851}
+
+/* Footer */
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 14px 12px;font-size:11.5px;color:#a8c7b5}
+.f-col h4{color:#fff;font-size:12.5px;margin-bottom:6px}
+.f-col a,.f-col p{display:block;margin-bottom:5px;color:#a8c7b5;text-decoration:none;cursor:pointer}
+.license-row{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 14px 12px;font-size:11.5px;color:#9fc1ae}
+.age-badge{border:1.5px solid #ff5c5c;color:#fff;font-weight:800;font-size:11px;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+
+/* Bottom Navigation: Home / Withdraw / Promo / Account */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:66px;background:#123820;border-top:1px solid rgba(255,255,255,0.14);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;z-index:50}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#c5dfd0;text-decoration:none;font-size:11px;position:relative;padding:4px 0}
+.nav-item.active{color:#f4f851;font-weight:700}
+.nav-ico-wrap{position:relative;height:32px;display:flex;align-items:center;justify-content:center}
+.nav-svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.promo-img{width:32px;height:32px;object-fit:contain;display:block}
+.nav-badge{position:absolute;top:-4px;right:-14px;background:#ff4757;color:#fff;font-size:8.5px;font-weight:700;padding:1px 4px;border-radius:7px}
+
+/* Toast */
+#msg{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0d2a18;color:#f4f851;border:1px solid #f4f851;padding:7px 14px;border-radius:16px;font-size:11.5px;display:none;z-index:90}
+</style>
+</head>
+<body>
+
+<!-- First-Open Welcome Gift Modal -->
+<div id="bonusModal">
+  <button type="button" class="bonus-x" id="bonusCloseBtn" aria-label="Close">&times;</button>
+  <div class="bonus-box">
+    <img class="bonus-gift" src="https://raw.githubusercontent.com/JackPotClub/vigilant-octo-enigma/b583c1af884f5ce8eaa009fb5f3e095095780840/file_000000004e2081fab6b6db1ed03231be.png" alt="Welcome Gift" onerror="this.style.display='none'">
+    <div class="bonus-badge">WELCOME GIFT</div>
+    <div class="bonus-heading">&#8377;300 Rs Singup Bonus</div>
+    <button type="button" class="bonus-btn" id="claimBonusBtn">Claim Bonus</button>
+  </div>
+</div>
+
+
+<div class="wrap">
+  <!-- Header -->
+  <header class="header">
+    <div class="h-left">
+      <button type="button" class="menu-btn" id="menuBtn">&#9776;<span class="menu-badge">3</span></button>
+      <img class="brand-logo" src="https://raw.githubusercontent.com/JackPotClub/legendary-adventure/1cdccedaa45221b8b6d3a0513dcbd5cb937f36a0/file_00000000026081fa92973fc06609868d.png" alt="999D" onerror="this.style.display='none'">
+    </div>
+    <div class="h-right">
+      <div class="bal-pill">
+        <span class="coin-ico">&#8377;</span>
+        <span id="balVal">300.00</span>
+        <button type="button" class="ref-btn" id="refBtn">&#8635;</button>
+      </div>
+      <a href="task.html" class="wd-btn" data-game="Withdrawal">Withdrawal &#9662;</a>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <div class="banner">
+    <img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/42184e81a0bd202cef76d54cb22ef61e9833d4e9/file_0000000045bc8211be5b3a31ca40799f.png" alt="Banner" onerror="this.style.display='none'">
+  </div>
+
+  <!-- Notice -->
+  <div class="notice">
+    <span>&#128266; VIP Every Monday -- Lucky Draw Everyday -- 999D</span>
+    <span class="mail-dot">1</span>
+  </div>
+
+  <!-- Categories -->
+  <div class="cats">
+    <a href="task.html" class="cat-item active" data-game="Cockfight">
+      <img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/0f07c2368763f77d5ac9d875beacfc77ca97ad9b/icon_dtfl_douji_1.webp" alt="Cockfight" onerror="this.style.display='none'">
+      <span>Cockfight</span>
+    </a>
+    <a href="task.html" class="cat-item" data-game="E-Sports">
+      <img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/0f07c2368763f77d5ac9d875beacfc77ca97ad9b/icon_dtfl_dianjing_1.webp" alt="E-Sports" onerror="this.style.display='none'">
+      <span>E-Sports</span>
+    </a>
+    <a href="task.html" class="cat-item" data-game="Lottery">
+      <img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/0f07c2368763f77d5ac9d875beacfc77ca97ad9b/icon_dtfl_cp_1.webp" alt="Lottery" onerror="this.style.display='none'">
+      <span>Lottery</span>
+    </a>
+    <a href="task.html" class="cat-item" data-game="Recent">
+      <img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/0f07c2368763f77d5ac9d875beacfc77ca97ad9b/icon_dtfl_zj_1.webp" alt="Recent" onerror="this.style.display='none'">
+      <span>Recent</span>
+    </a>
+    <a href="task.html" class="cat-item" data-game="Favorite">
+      <img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/0f07c2368763f77d5ac9d875beacfc77ca97ad9b/icon_dtfl_sc_1.webp" alt="Favorite" onerror="this.style.display='none'">
+      <span>Favorite</span>
+    </a>
+  </div>
+
+  <!-- Hot Games -->
+  <div class="sec-head">
+    <div class="sec-title">&#128293; Hot Games</div>
+    <a href="task.html" class="all-btn" data-game="All Games">All &rsaquo;</a>
+  </div>
+
+  <div class="grid">
+    <a href="task.html" class="g-card" data-game="Fortune Gems">
+      <div class="g-thumb"><span class="hot-tag">HOT</span><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/121848285-9219-109.png" alt="Fortune Gems" onerror="this.style.display='none'"></div>
+      <div class="g-name">Fortune Gems</div>
+    </a>
+    <a href="task.html" class="g-card" data-game="Aviator">
+      <div class="g-thumb"><span class="hot-tag">HOT</span><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/012401094-35305-file_20260504132401073.webp" alt="Aviator" onerror="this.style.display='none'"></div>
+      <div class="g-name">Aviator</div>
+    </a>
+    <a href="task.html" class="g-card" data-game="Mines">
+      <div class="g-thumb"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/012420409-35307-file_20260504132420402.webp" alt="Mines" onerror="this.style.display='none'"></div>
+      <div class="g-name">Mines</div>
+    </a>
+    <a href="task.html" class="g-card" data-game="Chicken Road">
+      <div class="g-thumb"><span class="hot-tag">NEW</span><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/012756330-35309-file_20260504132756325.webp" alt="Chicken Road" onerror="this.style.display='none'"></div>
+      <div class="g-name">Chicken Road</div>
+    </a>
+    <a href="task.html" class="g-card" data-game="Cricket">
+      <div class="g-thumb"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/012816900-35311-file_20260504132816880.webp" alt="Cricket" onerror="this.style.display='none'"></div>
+      <div class="g-name">Cricket</div>
+    </a>
+    <a href="task.html" class="g-card" data-game="5D Game">
+      <div class="g-thumb"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/lotterycategory_2025062023224616du.jpg" alt="5D Game" onerror="this.style.display='none'"></div>
+      <div class="g-name">5D Game</div>
+    </a>
+    <a href="task.html" class="g-card" data-game="WinGo Game">
+      <div class="g-thumb"><span class="hot-tag">30S</span><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/WinGo_30S_20250804210516018.jpg" alt="WinGo Game" onerror="this.style.display='none'"></div>
+      <div class="g-name">WinGo Game</div>
+    </a>
+    <a href="task.html" class="g-card" data-game="Money Coming">
+      <div class="g-thumb"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/121856416-9549-51.png" alt="Money Coming" onerror="this.style.display='none'"></div>
+      <div class="g-name">Money Coming</div>
+    </a>
+    <a href="task.html" class="g-card" data-game="K3 Game">
+      <div class="g-thumb"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/lotterycategory_20250620232322ox6m.jpg" alt="K3 Game" onerror="this.style.display='none'"></div>
+      <div class="g-name">K3 Game</div>
+    </a>
+  </div>
+
+  <!-- Grand Prize -->
+  <div class="prize-box">
+    <div class="prize-title">&#9830; Grand Prize Record &#9830;</div>
+    <div class="prize-row">
+      <a href="task.html" class="p-item" data-game="Fortune Gems"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/121848285-9219-109.png" alt="W1" onerror="this.style.display='none'"><div class="p-user">5***48 win</div><div class="p-mult">112x</div></a>
+      <a href="task.html" class="p-item" data-game="Money Coming"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/121856416-9549-51.png" alt="W2" onerror="this.style.display='none'"><div class="p-user">6***39 win</div><div class="p-mult">88x</div></a>
+      <a href="task.html" class="p-item" data-game="Aviator"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/012401094-35305-file_20260504132401073.webp" alt="W3" onerror="this.style.display='none'"><div class="p-user">3***94 win</div><div class="p-mult">54x</div></a>
+      <a href="task.html" class="p-item" data-game="Chicken Road"><img src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/7f41647b981838b1588296c163679eba3330e3c9/012756330-35309-file_20260504132756325.webp" alt="W4" onerror="this.style.display='none'"><div class="p-user">7***13 win</div><div class="p-mult">53x</div></a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-grid">
+    <div class="f-col"><h4>Casino</h4><a href="task.html" data-game="Rebate">Rebate</a><a href="task.html" data-game="VIP">VIP</a><a href="task.html" data-game="Invite">Invite</a></div>
+    <div class="f-col"><h4>Games</h4><a href="task.html" data-game="Hot">Hot</a><a href="task.html" data-game="Sports">Sports</a><a href="task.html" data-game="Lottery">Lottery</a></div>
+    <div class="f-col"><h4>Support</h4><p data-toast="Connecting to Online Support...">Online Support</p><p data-toast="Opening Help Center...">Help Center</p><p>999D Official</p></div>
+  </div>
+  <div class="license-row"><span>License Compliance</span><span class="age-badge">18+</span></div>
+</div>
+
+<!-- Bottom Navigation: Home / Withdraw / Promo / Account -->
+<nav class="bottom-nav">
+  <a href="task.html" class="nav-item active" data-game="Home">
+    <span class="nav-ico-wrap">
+      <svg class="nav-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+    </span>
+    <span>Home</span>
+  </a>
+  <a href="task.html" class="nav-item" data-game="Withdraw">
+    <span class="nav-ico-wrap">
+      <svg class="nav-svg" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+    </span>
+    <span>Withdraw</span>
+  </a>
+  <a href="task.html" class="nav-item" data-game="Promo">
+    <span class="nav-ico-wrap">
+      <span class="nav-badge">3</span>
+      <img class="promo-img" src="https://raw.githubusercontent.com/JackPotClub/expert-octo-carnival/0f07c2368763f77d5ac9d875beacfc77ca97ad9b/apng_icon_yh.webp" alt="Promo" onerror="this.style.display='none'">
+    </span>
+    <span>Promo</span>
+  </a>
+  <a href="task.html" class="nav-item" data-game="Account">
+    <span class="nav-ico-wrap">
+      <svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+    </span>
+    <span>Account</span>
+  </a>
+</nav>
+
+<div id="msg"></div>
+
+<script>
+(function(){
+  var tId = null;
+
+  function notify(txt){
+    try {
+      var el = document.getElementById("msg");
+      if(!el) return;
+      el.textContent = String(txt || "");
+      el.style.display = "block";
+      if(tId) clearTimeout(tId);
+      tId = setTimeout(function(){
+        if(el) el.style.display = "none";
+      }, 2200);
+    } catch(e){}
+  }
+
+  function closeBonus(){
+    try {
+      var m = document.getElementById("bonusModal");
+      if(m) m.style.display = "none";
+    } catch(e){}
+  }
+
+  function claimBonus(){
+    closeBonus();
+    try {
+      var b = document.getElementById("balVal");
+      if(b) b.textContent = "300.00";
+    } catch(e){}
+    notify("Balance: ₹300.00");
+  }
+
+  function refreshBal(){
+    try {
+      var btn = document.getElementById("refBtn");
+      if(btn){
+        btn.classList.toggle("rot");
+      }
+      var b = document.getElementById("balVal");
+      if(b) b.textContent = "300.00";
+    } catch(e){}
+    notify("Balance: ₹300.00");
+  }
+
+  function setGame(name){
+    try {
+      if(window && window.localStorage){
+        window.localStorage.setItem("selected_game", String(name || ""));
+      }
+    } catch(e){}
+  }
+
+  var claimBtn = document.getElementById("claimBonusBtn");
+  if(claimBtn) claimBtn.addEventListener("click", claimBonus);
+
+  var closeBtn = document.getElementById("bonusCloseBtn");
+  if(closeBtn) closeBtn.addEventListener("click", closeBonus);
+
+  var refBtn = document.getElementById("refBtn");
+  if(refBtn) refBtn.addEventListener("click", refreshBal);
+
+  var menuBtn = document.getElementById("menuBtn");
+  if(menuBtn) menuBtn.addEventListener("click", function(){ notify("Menu & Alerts (3)"); });
+
+  var gameEls = document.querySelectorAll("[data-game]");
+  for(var i = 0; i < gameEls.length; i++){
+    gameEls[i].addEventListener("click", function(){
+      setGame(this.getAttribute("data-game"));
+    });
+  }
+
+  var toastEls = document.querySelectorAll("[data-toast]");
+  for(var j = 0; j < toastEls.length; j++){
+    toastEls[j].addEventListener("click", function(){
+      notify(this.getAttribute("data-toast"));
+    });
+  }
+})();
+</script>
+</body>
+  </html>
